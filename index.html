@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baghban AI — Precision AgriTech &amp; Crop Intelligence</title>
+  <meta name="description" content="Baghban AI is a 3-in-1 AI-powered precision agriculture platform helping farmers detect crop diseases, optimize soil nutrition, and access localized agronomic advice." />
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-dark: #0a3622;
+      --primary-light: #e8f5ee;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg: #f8faf9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 81, 50, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 81, 50, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 84px 0 68px;
+      background: radial-gradient(circle at top right, #dcfce7 0%, transparent 45%),
+                  radial-gradient(circle at bottom left, #fef3c7 0%, transparent 40%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bbf7d0;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .metric span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
+    }
+
+    .preview-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .preview-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .preview-item h4 {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .preview-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* 3-in-1 Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 60-Second Demo Section */
+    .demo-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-wrapper {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0a3622 0%, #0f5132 55%, #166534 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .play-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+    }
+
+    .video-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .video-box p {
+      font-size: 0.92rem;
+      color: #dcfce7;
+      max-width: 420px;
+      margin-bottom: 18px;
+    }
+
+    .demo-steps {
+      display: grid;
+      gap: 16px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .step-time {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      height: fit-content;
+    }
+
+    .step-item h4 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .step-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* AgriTech Roadmap */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .roadmap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .roadmap-card.active {
+      border-top-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .phase-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .roadmap-card.active .phase-tag {
+      background: var(--accent-soft);
+      color: #92400e;
+    }
+
+    .roadmap-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .roadmap-card ul {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+    }
+
+    /* CTA & Disclaimer */
+    .cta-box {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: #dcfce7;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .cta-box .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .cta-box .btn-white:hover {
+      background: #f0fdf4;
+    }
+
+    .disclaimer-box {
+      margin-top: 32px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-size: 0.86rem;
+      color: #713f12;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 32px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .demo-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .roadmap-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: inline-block;
+      }
+      .roadmap-grid,
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        Baghban AI
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">3-in-1 Features</a>
+        <a href="#demo">60s Demo</a>
+        <a href="#roadmap">AgriTech Roadmap</a>
+        <a href="#disclaimer">Disclaimer</a>
+        <a href="https://YOUR-MODAL-URL.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary live-mvp-link">Launch Live MVP &rarr;</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">AI-Powered Precision AgriTech</span>
+          <h1>Instant Crop Diagnostics &amp; <span>Smart Agronomy</span> for Every Farmer.</h1>
+          <p>
+            Baghban AI transforms any smartphone into a 3-in-1 digital agronomist—diagnosing crop diseases, guiding soil &amp; nutrient inputs, and delivering localized treatment workflows in seconds.
+          </p>
+          <div class="hero-actions">
+            <a href="https://YOUR-MODAL-URL.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary live-mvp-link">Launch Live MVP &rarr;</a>
+            <a href="#demo" class="btn btn-outline">Watch 60-Second Demo</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>3-in-1 Engine</strong>
+              <span>Vision, Soil &amp; Advisory</span>
+            </div>
+            <div class="metric">
+              <strong>&lt; 5 Seconds</strong>
+              <span>Automated Field Triage</span>
+            </div>
+            <div class="metric">
+              <strong>Bilingual</strong>
+              <span>English &amp; Urdu Guidance</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <span class="status-pill"><span class="status-dot"></span> Public Cloud MVP Live (3 Free Scans/Day)</span>
+          <ul class="preview-list">
+            <li class="preview-item">
+              <h4>1. Leaf &amp; Pest Computer Vision</h4>
+              <p>Upload a field photo to detect blight, rust, fungal stress, and pest damage early.</p>
+            </li>
+            <li class="preview-item">
+              <h4>2. Soil &amp; Fertilizer Optimization</h4>
+              <p>Actionable dosage and irrigation schedules to reduce wasted agricultural inputs.</p>
+            </li>
+            <li class="preview-item">
+              <h4>3. Localized Agronomist Assistant</h4>
+              <p>Plain-language preventive steps designed for smallholder farmers in emerging markets.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-in-1 Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Core Platform</span>
+          <h2>One Unified 3-in-1 AgriTech Stack</h2>
+          <p>Built to minimize yield loss and lower input costs through accessible, cloud-scalable artificial intelligence.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-num">01</div>
+            <h3>Crop Disease &amp; Pest Vision</h3>
+            <p>Instant AI analysis of smartphone crop imagery to identify common plant pathogens, leaf deficiencies, and early-stage infestations before they spread across acreage.</p>
+            <div class="feature-tags">
+              <span class="tag">Computer Vision</span>
+              <span class="tag">Early Detection</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-num">02</div>
+            <h3>Soil &amp; Nutrient Advisory</h3>
+            <p>Structured recommendations for balanced fertilizer application, organic soil recovery, and water scheduling aligned with regional crop growth stages.</p>
+            <div class="feature-tags">
+              <span class="tag">Input Efficiency</span>
+              <span class="tag">Yield Protection</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-num">03</div>
+            <h3>Bilingual AI Agronomist</h3>
+            <p>Converts complex agronomic findings into simple, step-by-step action plans in English and Urdu so growers can act immediately without technical barriers.</p>
+            <div class="feature-tags">
+              <span class="tag">Urdu + English</span>
+              <span class="tag">Farmer-First UX</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 60-Second Demo -->
+    <section id="demo" class="demo-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Product Walkthrough</span>
+          <h2>See Baghban AI Work in 60 Seconds</h2>
+          <p>Test our live public Flask MVP directly or watch the rapid end-to-end farmer workflow below.</p>
+        </div>
+
+        <div class="demo-wrapper">
+          <div class="video-box" id="demoVideoBox">
+            <div class="play-badge" aria-hidden="true">&#9654;</div>
+            <h3>60-Second Interactive MVP Demo</h3>
+            <p>Experience real-time crop scanning, AI diagnostics, and localized advisory directly on our live cloud deployment.</p>
+            <a href="https://YOUR-MODAL-URL.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-outline live-mvp-link" style="background:#ffffff;">Open Live MVP Now &rarr;</a>
+          </div>
+
+          <div class="demo-steps">
+            <div class="step-item">
+              <span class="step-time">0:00 – 0:15</span>
+              <div>
+                <h4>Capture or Upload Field Photo</h4>
+                <p>Farmer snaps a quick leaf or crop photo using a low-end smartphone browser.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-time">0:15 – 0:40</span>
+              <div>
+                <h4>3-in-1 Cloud AI Processing</h4>
+                <p>Serverless AI pipeline evaluates visual symptoms, probable cause, and severity level.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-time">0:40 – 1:00</span>
+              <div>
+                <h4>Actionable Localized Report</h4>
+                <p>Delivers step-by-step treatment, preventive tips, and safety disclaimer in plain language.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AgriTech Roadmap -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Execution Plan</span>
+          <h2>AgriTech Product &amp; Cloud Roadmap</h2>
+          <p>Designed to scale from a lean serverless MVP into an enterprise-grade agricultural intelligence network.</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-card active">
+            <span class="phase-tag">Phase 1 &bull; Live Now</span>
+            <h3>Public Cloud MVP</h3>
+            <ul>
+              <li>3-in-1 Flask AI web app live on serverless cloud</li>
+              <li>Daily IP rate-limiting &amp; compliance disclaimers</li>
+              <li>Pilot testing with early local farmers</li>
+            </ul>
+          </div>
+
+          <div class="roadmap-card">
+            <span class="phase-tag">Phase 2 &bull; Q1–Q2</span>
+            <h3>Cloud Scale &amp; Voice</h3>
+            <ul>
+              <li>Migration to enterprise cloud infrastructure (Azure / GCP)</li>
+              <li>Urdu voice-to-voice farmer assistant</li>
+              <li>Offline-first Progressive Web App (PWA)</li>
+            </ul>
+          </div>
+
+          <div class="roadmap-card">
+            <span class="phase-tag">Phase 3 &bull; Q3–Q4</span>
+            <h3>Satellite &amp; Weather AI</h3>
+            <ul>
+              <li>NDVI satellite field-health overlays</li>
+              <li>Hyper-local pest outbreak alerts</li>
+              <li>Live mandi (crop market) price feeds</li>
+            </ul>
+          </div>
+
+          <div class="roadmap-card">
+            <span class="phase-tag">Phase 4 &bull; Scale</span>
+            <h3>B2B Agri-Ecosystem</h3>
+            <ul>
+              <li>Agri-input distributor &amp; cooperative portals</li>
+              <li>Crop insurance &amp; micro-credit risk APIs</li>
+              <li>Expansion across South Asia &amp; MENA</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA & Legal Disclaimer -->
+    <section id="disclaimer" style="padding-top: 20px;">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to Test Baghban AI Live?</h2>
+          <p>Try our serverless public MVP with 3 free daily scans per user—built for rapid evaluation by startup partners, investors, and agricultural pilots.</p>
+          <a href="https://YOUR-MODAL-URL.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-white live-mvp-link">Launch Live MVP &rarr;</a>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Legal &amp; Agronomic Disclaimer:</strong> Baghban AI is an artificial intelligence decision-support tool intended strictly for informational and preliminary agricultural guidance. Diagnostic outputs do not constitute certified agronomic prescriptions, laboratory soil analysis, or legal advice. Farmers and operators must verify all chemical, pesticide, and fertilizer applications against official product labels and local agricultural extension guidelines.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Baghban AI</strong> &copy; <span id="currentYear"></span>. All rights reserved.</div>
+      <div>Built for Scalable Precision Agriculture &bull; Contact: <strong>abubakar.dogar4332032@gmail.com
+</strong></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        // ============================================================
+        // STEP 1: Paste your live Modal.com URL inside the quotes below
+        // Example: "https://abubakar--baghban-ai-mvp-flask-app.modal.run"
+        // ============================================================
+        const LIVE_MVP_URL = "https://abubakardogar4332032--baghban-ai-mvp-flask-app.us-east.modal.run";
+
+        // STEP 2 (Optional): Paste your 60s YouTube or Loom EMBED URL
+        // Example: "https://www.youtube.com/embed/YOUR_VIDEO_ID"
+        const DEMO_VIDEO_EMBED_URL = "";
+
+        const mvpButtons = document.querySelectorAll(".live-mvp-link");
+        mvpButtons.forEach(function (btn) {
+          btn.setAttribute("href", LIVE_MVP_URL);
+        });
+
+        if (DEMO_VIDEO_EMBED_URL && DEMO_VIDEO_EMBED_URL.trim() !== "") {
+          const videoBox = document.getElementById("demoVideoBox");
+          if (videoBox) {
+            videoBox.innerHTML =
+              '<iframe src="' +
+              DEMO_VIDEO_EMBED_URL.trim() +
+              '" title="Baghban AI 60-Second Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+          }
+        }
+
+        const yearEl = document.getElementById("currentYear");
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        if (menuToggle && navLinks) {
+          menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("open");
+          });
+        }
+      } catch (err) {
+        console.error("Baghban AI UI initialization warning:", err);
+      }
+    })();
+  </script>
+</body>
+</html>
