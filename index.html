@@ -1,26 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Baghban AI — Precision AgriTech &amp; Crop Intelligence</title>
-  <meta name="description" content="Baghban AI is a 3-in-1 AI-powered precision agriculture platform helping farmers detect crop diseases, optimize soil nutrition, and access localized agronomic advice." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064e3b" />
+  <!-- PRO36_SPEED_ATLAS_WEB_V27 -->
+  <title>Baghban AI Pro 3.6 — Bilingual AI Crop &amp; Plant Intelligence</title>
+  <meta name="description" content="Baghban AI is a bilingual (Urdu & English) AI AgriTech platform delivering instant crop, plant & tree disease diagnostics, natural voice guidance, and safety-first treatment workflows." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Baghban AI — Smart Bilingual AgriTech Platform" />
+  <meta property="og:description" content="Instant crop & plant diagnostics with natural Urdu & English voice audio, follow-up Q&A, offline agronomy guides, and safety-first field workflows." />
+  <meta property="og:url" content="https://baghban-ai-website.pages.dev" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23064e3b'/%3E%3Cpath d='M48 16C30 16 18 26 18 44c0 2 0 4 .5 5.5 1.5.5 3.5.5 5.5.5 18 0 28-12 28-30 0-1.5-.2-3-.5-4H48z' fill='%236ee7b7'/%3E%3Cpath d='M18 46L38 26' stroke='%23064e3b' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Urdu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* 1. WEBSITE KE BUNYADI RANG AUR VARIABLES */
     :root {
-      --primary: #0f5132;
-      --primary-dark: #0a3622;
-      --primary-light: #e8f5ee;
-      --accent: #d97706;
-      --accent-soft: #fef3c7;
-      --bg: #f8faf9;
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --bg: #f6faf7;
       --surface: #ffffff;
       --text: #0f172a;
-      --muted: #475569;
+      --text-sub: #334155;
+      --muted: #64748b;
       --border: #e2e8f0;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(15, 81, 50, 0.08);
+      --radius: 18px;
+      --shadow-sm: 0 4px 16px rgba(6, 78, 59, 0.05);
+      --shadow-lg: 0 20px 50px rgba(2, 44, 34, 0.12);
     }
 
+    /* 2. DURUST CSS RESET (* bug mukammal theek kar diya gaya hai) */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -29,14 +48,24 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="en"] body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html[lang="ur"] body {
+      font-family: "Noto Sans Urdu", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.95;
     }
 
     a {
@@ -44,29 +73,33 @@
       text-decoration: none;
     }
 
+    button {
+      font-family: inherit;
+    }
+
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Navigation */
+    /* 3. STICKY NAVIGATION HEADER */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
       background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
     }
 
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
-      gap: 16px;
+      min-height: 74px;
+      gap: 14px;
     }
 
     .brand {
@@ -75,32 +108,72 @@
       gap: 10px;
       font-weight: 800;
       font-size: 1.25rem;
-      color: var(--primary);
+      color: var(--emerald-900);
       letter-spacing: -0.02em;
+      flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald-950), var(--emerald-600));
       display: grid;
       place-items: center;
-      color: #ffffff;
+      color: #6ee7b7;
+      box-shadow: 0 6px 14px rgba(6, 78, 59, 0.22);
       flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--muted);
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-sub);
     }
 
     .nav-links a:hover {
-      color: var(--primary);
+      color: var(--emerald-700);
+    }
+
+    .nav-cta-mobile {
+      display: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #e2e8f0;
+      border-radius: 999px;
+      padding: 3px;
+      direction: ltr;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald-900);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.22);
     }
 
     .btn {
@@ -108,270 +181,482 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.93rem;
       transition: all 0.2s ease;
       cursor: pointer;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.86rem;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--emerald-800), var(--emerald-600));
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(15, 81, 50, 0.22);
+      box-shadow: 0 10px 22px -6px rgba(5, 150, 105, 0.45);
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
       transform: translateY(-1px);
+      box-shadow: 0 14px 26px -6px rgba(5, 150, 105, 0.55);
     }
 
     .btn-outline {
       background: var(--surface);
-      color: var(--primary);
-      border-color: var(--primary);
+      color: var(--emerald-800);
+      border-color: var(--emerald-600);
     }
 
     .btn-outline:hover {
-      background: var(--primary-light);
+      background: var(--emerald-50);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--emerald-900);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-white:hover {
+      background: var(--emerald-50);
+      transform: translateY(-1px);
     }
 
     .menu-toggle {
       display: none;
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 1rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
       cursor: pointer;
       color: var(--text);
     }
 
-    /* Hero Section */
+    /* 4. HERO SECTION AUR MOBILE APP MOCKUP */
     .hero {
-      padding: 84px 0 68px;
-      background: radial-gradient(circle at top right, #dcfce7 0%, transparent 45%),
-                  radial-gradient(circle at bottom left, #fef3c7 0%, transparent 40%);
+      padding: 64px 0 72px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 10% 88%, rgba(217, 119, 6, 0.1) 0%, transparent 38%);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 44px;
       align-items: center;
     }
 
-    .badge {
+    .hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
-      background: var(--primary-light);
-      color: var(--primary);
-      border: 1px solid #bbf7d0;
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border: 1px solid #a7f3d0;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
       margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      line-height: 1.15;
+      font-size: clamp(2rem, 3.8vw, 3.15rem);
+      line-height: 1.18;
       letter-spacing: -0.03em;
       color: var(--text);
       margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    html[lang="ur"] .hero h1 {
+      line-height: 1.4;
+      letter-spacing: 0;
     }
 
     .hero h1 span {
-      color: var(--primary);
+      color: var(--emerald-700);
     }
 
-    .hero p {
-      font-size: 1.08rem;
-      color: var(--muted);
-      margin-bottom: 28px;
+    .hero-desc {
+      font-size: 1.04rem;
+      color: var(--text-sub);
+      margin-bottom: 26px;
       max-width: 580px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 32px;
+      gap: 12px;
+      margin-bottom: 28px;
     }
 
     .hero-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 14px;
       padding-top: 22px;
       border-top: 1px solid var(--border);
     }
 
     .metric strong {
       display: block;
-      font-size: 1.25rem;
-      color: var(--primary);
+      font-size: 1.15rem;
+      color: var(--emerald-900);
+      font-weight: 800;
     }
 
     .metric span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: var(--shadow);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #16a34a;
-      display: inline-block;
-    }
-
-    .preview-list {
-      list-style: none;
-      display: grid;
-      gap: 14px;
-    }
-
-    .preview-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .preview-item h4 {
-      font-size: 0.95rem;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .preview-item p {
-      font-size: 0.85rem;
       color: var(--muted);
-      margin: 0;
     }
 
-    /* Sections */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 370px;
+      background: #0f172a;
+      border-radius: 34px;
+      padding: 10px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(15, 23, 42, 0.16);
+    }
+
+    .phone-screen {
+      background: #f4f7f5;
+      border-radius: 25px;
+      overflow: hidden;
+    }
+
+    .mock-topbar {
+      background: linear-gradient(145deg, var(--emerald-950), var(--emerald-700));
+      color: #ffffff;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .mock-brand {
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mock-lang-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 9px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .mock-body {
+      padding: 13px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mock-audio {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mock-audio-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .mock-play {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .mock-audio strong {
+      display: block;
+      font-size: 0.78rem;
+    }
+
+    .mock-audio small {
+      display: block;
+      font-size: 0.68rem;
+      color: #ccfbf1;
+    }
+
+    .mock-waves {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 16px;
+    }
+
+    .mock-waves span {
+      width: 3px;
+      border-radius: 4px;
+      background: #ffffff;
+    }
+
+    .mock-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+    }
+
+    .mock-diag-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mock-diag-head h4 {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .mock-diag-head p {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .mock-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: conic-gradient(#059669 0% 94%, #e2e8f0 94% 100%);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .mock-ring span {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--emerald-900);
+    }
+
+    .mock-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mock-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .mock-pill small {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--muted);
+    }
+
+    .mock-pill strong {
+      font-size: 0.72rem;
+      color: var(--emerald-800);
+    }
+
+    .mock-organic {
+      background: var(--emerald-50);
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-size: 0.75rem;
+      color: var(--emerald-900);
+      line-height: 1.6;
+    }
+
+    .mock-shield {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.68rem;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    /* 5. FEATURES, DEMO, ROADMAP, FAQ AUR FOOTER */
     section {
-      padding: 76px 0;
+      padding: 74px 0;
     }
 
     .section-header {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 48px;
+      max-width: 700px;
+      margin: 0 auto 44px;
     }
 
     .section-label {
-      font-size: 0.82rem;
-      font-weight: 700;
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 8px;
-      display: block;
+      color: var(--amber-600);
+      background: var(--amber-100);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .section-header h2 {
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    html[lang="ur"] .section-header h2 {
+      letter-spacing: 0;
+      line-height: 1.45;
     }
 
     .section-header p {
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
-    /* 3-in-1 Features */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
 
     .feature-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .feature-card:hover {
       transform: translateY(-4px);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
     }
 
-    .feature-num {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 800;
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--emerald-50);
+      border: 1px solid #a7f3d0;
+      color: var(--emerald-700);
+      font-size: 1.35rem;
       display: grid;
       place-items: center;
-      margin-bottom: 18px;
-      font-size: 1.05rem;
+      margin-bottom: 16px;
     }
 
     .feature-card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 10px;
+      font-size: 1.12rem;
+      margin-bottom: 9px;
+      color: var(--emerald-950);
     }
 
     .feature-card p {
-      font-size: 0.94rem;
-      color: var(--muted);
-      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-bottom: 15px;
     }
 
-    .feature-tags {
+    .tag-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--text-sub);
       padding: 4px 10px;
       border-radius: 999px;
     }
 
-    /* 60-Second Demo Section */
+    .cap-strip {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cap-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--emerald-900);
+      margin-bottom: 3px;
+    }
+
+    .cap-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     .demo-section {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -380,8 +665,8 @@
 
     .demo-wrapper {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 30px;
       align-items: center;
     }
 
@@ -389,15 +674,15 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #0a3622 0%, #0f5132 55%, #166534 100%);
-      border-radius: 16px;
+      background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-800) 58%, var(--emerald-600) 100%);
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px;
+      padding: 26px;
       text-align: center;
       color: #ffffff;
     }
@@ -411,157 +696,244 @@
     }
 
     .play-badge {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.18);
-      border: 2px solid rgba(255, 255, 255, 0.7);
+      border: 2px solid rgba(255, 255, 255, 0.72);
       display: grid;
       place-items: center;
-      margin-bottom: 16px;
-      font-size: 1.5rem;
+      margin-bottom: 14px;
+      font-size: 1.45rem;
     }
 
     .video-box h3 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       margin-bottom: 8px;
     }
 
     .video-box p {
-      font-size: 0.92rem;
-      color: #dcfce7;
-      max-width: 420px;
+      font-size: 0.9rem;
+      color: #d1fae5;
+      max-width: 430px;
       margin-bottom: 18px;
     }
 
     .demo-steps {
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
     .step-item {
       display: flex;
-      gap: 14px;
+      gap: 13px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 15px;
     }
 
     .step-time {
       flex-shrink: 0;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-light);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--emerald-800);
+      background: var(--emerald-100);
       padding: 4px 10px;
       border-radius: 8px;
       height: fit-content;
+      direction: ltr;
     }
 
     .step-item h4 {
-      font-size: 0.98rem;
-      margin-bottom: 4px;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+      color: var(--text);
     }
 
     .step-item p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    /* AgriTech Roadmap */
     .roadmap-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
 
     .roadmap-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--primary);
+      border-top: 4px solid var(--emerald-700);
       border-radius: var(--radius);
       padding: 22px;
+      box-shadow: var(--shadow-sm);
     }
 
     .roadmap-card.active {
-      border-top-color: var(--accent);
-      box-shadow: var(--shadow);
+      border-top-color: var(--amber-600);
+      box-shadow: var(--shadow-lg);
     }
 
     .phase-tag {
       display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary);
+      background: var(--emerald-50);
+      color: var(--emerald-800);
       margin-bottom: 12px;
     }
 
     .roadmap-card.active .phase-tag {
-      background: var(--accent-soft);
+      background: var(--amber-100);
       color: #92400e;
     }
 
     .roadmap-card h3 {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       margin-bottom: 10px;
+      color: var(--text);
     }
 
     .roadmap-card ul {
-      padding-left: 18px;
-      font-size: 0.88rem;
-      color: var(--muted);
+      padding-inline-start: 18px;
+      font-size: 0.86rem;
+      color: var(--text-sub);
       display: grid;
-      gap: 6px;
+      gap: 7px;
     }
 
-    /* CTA & Disclaimer */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 17px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--emerald-950);
+      cursor: pointer;
+      text-align: start;
+    }
+
+    .faq-chevron {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      display: none;
+      padding: 12px 20px 17px 20px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      border-top: 1px dashed var(--border);
+    }
+
+    .faq-item.open .faq-body {
+      display: block;
+    }
+
     .cta-box {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--emerald-950), var(--emerald-700));
       color: #ffffff;
-      border-radius: 20px;
-      padding: 48px 32px;
+      border-radius: 24px;
+      padding: 50px 28px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
     }
 
     .cta-box h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
       margin-bottom: 12px;
     }
 
     .cta-box p {
-      color: #dcfce7;
-      max-width: 600px;
+      color: #d1fae5;
+      max-width: 620px;
       margin: 0 auto 24px;
+      font-size: 0.98rem;
     }
 
-    .cta-box .btn-white {
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .safety-shield {
+      margin-top: 28px;
+      background: linear-gradient(180deg, #fffdf5 0%, #fffbeb 100%);
+      border: 1px solid #f59e0b;
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .shield-copy {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .shield-copy h3 {
+      font-size: 0.98rem;
+      color: #92400e;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shield-copy p {
+      font-size: 0.87rem;
+      color: #78350f;
+    }
+
+    .shield-btn {
       background: #ffffff;
-      color: var(--primary);
-    }
-
-    .cta-box .btn-white:hover {
-      background: #f0fdf4;
-    }
-
-    .disclaimer-box {
-      margin-top: 32px;
-      background: #fefce8;
-      border: 1px solid #fde047;
-      border-radius: 12px;
-      padding: 18px 22px;
-      font-size: 0.86rem;
-      color: #713f12;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: center;
     }
 
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
-      padding: 32px 0;
+      padding: 34px 0;
       font-size: 0.88rem;
       color: var(--muted);
     }
@@ -571,11 +943,109 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
-    /* Responsive */
-    @media (max-width: 960px) {
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-privacy-link {
+      color: var(--emerald-700);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .copy-email-btn {
+      background: var(--emerald-50);
+      border: 1px solid #a7f3d0;
+      color: var(--emerald-800);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 6. LEGAL MODAL AUR TOAST */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 44, 34, 0.58);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h3 {
+      color: var(--emerald-900);
+      margin-bottom: 14px;
+      font-size: 1.12rem;
+    }
+
+    .legal-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    .legal-card strong {
+      display: block;
+      color: var(--emerald-900);
+      margin-bottom: 5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--emerald-950);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 250;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 7. MOBILE RESPONSIVE ADJUSTMENTS */
+    @media (max-width: 980px) {
       .hero-grid,
       .demo-wrapper {
         grid-template-columns: 1fr;
@@ -583,192 +1053,337 @@
       .features-grid {
         grid-template-columns: 1fr;
       }
+      .cap-strip,
       .roadmap-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .nav-links {
         display: none;
         position: absolute;
-        top: 72px;
+        top: 74px;
         left: 0;
         right: 0;
         background: #ffffff;
         flex-direction: column;
-        padding: 20px;
+        align-items: stretch;
+        padding: 18px 20px 22px;
+        gap: 14px;
         border-bottom: 1px solid var(--border);
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
       }
       .nav-links.open {
         display: flex;
       }
-      .menu-toggle {
-        display: inline-block;
+      .nav-cta-mobile {
+        display: inline-flex;
       }
-      .roadmap-grid,
+      .nav-cta-desktop {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .hero {
+        padding: 40px 0 54px;
+      }
+      section {
+        padding: 56px 0;
+      }
+      .cap-strip,
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-metrics {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 400px) {
       .hero-metrics {
         grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .hero-actions .btn {
+        width: 100%;
       }
     }
   </style>
 </head>
 <body>
+  <!-- OOPER WALI NAVIGATION BAR -->
   <header>
     <div class="container nav-bar">
       <a href="#" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
           </svg>
         </span>
-        Baghban AI
+        <span id="navBrandText">Baghban AI</span>
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#features">3-in-1 Features</a>
-        <a href="#demo">60s Demo</a>
-        <a href="#roadmap">AgriTech Roadmap</a>
-        <a href="#disclaimer">Disclaimer</a>
-        <a href="https://YOUR-MODAL-URL.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary live-mvp-link">Launch Live MVP &rarr;</a>
+        <a href="#features" id="navFeat">Platform</a>
+        <a href="#demo" id="navDemo">60s Demo</a>
+        <a href="#roadmap" id="navRoad">Roadmap</a>
+        <a href="#faq" id="navFaq">FAQ</a>
+        <a href="#safety" id="navSafety">Safety</a>
+        <a href="https://abubakardogar4332032--baghban-ai-mvp-flask-app.us-east.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta-mobile live-mvp-link" id="navMobileCta">Launch Live App &rarr;</a>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="langEnBtn" type="button" class="lang-btn active" onclick="setSiteLang('en')">EN</button>
+          <button id="langUrBtn" type="button" class="lang-btn" onclick="setSiteLang('ur')">اردو</button>
+        </div>
+        <a href="https://abubakardogar4332032--baghban-ai-mvp-flask-app.us-east.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta-desktop live-mvp-link" id="navDesktopCta">Launch Live App &rarr;</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- HERO SECTION -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="badge">AI-Powered Precision AgriTech</span>
-          <h1>Instant Crop Diagnostics &amp; <span>Smart Agronomy</span> for Every Farmer.</h1>
-          <p>
-            Baghban AI transforms any smartphone into a 3-in-1 digital agronomist—diagnosing crop diseases, guiding soil &amp; nutrient inputs, and delivering localized treatment workflows in seconds.
+          <span class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span id="heroBadge">Live Cloud AgriTech MVP &bull; 3 Free Scans/Day</span>
+          </span>
+          <h1 id="heroTitle">Voice-First <span>AI Crop &amp; Plant Doctor</span> in Urdu &amp; English.</h1>
+          <p class="hero-desc" id="heroDesc">
+            Baghban AI turns any smartphone into an instant bilingual agronomist—diagnosing crop, houseplant, and tree issues from a single photo, speaking safe treatment guidance aloud in Urdu or English, and guiding farmers step-by-step.
           </p>
           <div class="hero-actions">
-            <a href="https://YOUR-MODAL-URL.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary live-mvp-link">Launch Live MVP &rarr;</a>
-            <a href="#demo" class="btn btn-outline">Watch 60-Second Demo</a>
+            <a href="https://abubakardogar4332032--baghban-ai-mvp-flask-app.us-east.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary live-mvp-link" id="heroCtaPrimary">Launch Live MVP &rarr;</a>
+            <a href="#demo" class="btn btn-outline" id="heroCtaSecondary">Watch 60-Second Demo</a>
           </div>
           <div class="hero-metrics">
             <div class="metric">
-              <strong>3-in-1 Engine</strong>
-              <span>Vision, Soil &amp; Advisory</span>
+              <strong id="m1Val">Urdu + EN</strong>
+              <span id="m1Lbl">Bilingual UI &amp; Voice</span>
             </div>
             <div class="metric">
-              <strong>&lt; 5 Seconds</strong>
-              <span>Automated Field Triage</span>
+              <strong id="m2Val">3-in-1 AI</strong>
+              <span id="m2Lbl">Crops, Plants &amp; Trees</span>
             </div>
             <div class="metric">
-              <strong>Bilingual</strong>
-              <span>English &amp; Urdu Guidance</span>
+              <strong id="m3Val">PWA Ready</strong>
+              <span id="m3Lbl">Installable Mobile App</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-card">
-          <span class="status-pill"><span class="status-dot"></span> Public Cloud MVP Live (3 Free Scans/Day)</span>
-          <ul class="preview-list">
-            <li class="preview-item">
-              <h4>1. Leaf &amp; Pest Computer Vision</h4>
-              <p>Upload a field photo to detect blight, rust, fungal stress, and pest damage early.</p>
-            </li>
-            <li class="preview-item">
-              <h4>2. Soil &amp; Fertilizer Optimization</h4>
-              <p>Actionable dosage and irrigation schedules to reduce wasted agricultural inputs.</p>
-            </li>
-            <li class="preview-item">
-              <h4>3. Localized Agronomist Assistant</h4>
-              <p>Plain-language preventive steps designed for smallholder farmers in emerging markets.</p>
-            </li>
-          </ul>
+        <!-- MOBILE APP PREVIEW MOCKUP -->
+        <div class="phone-stage">
+          <div class="phone-frame" aria-label="Baghban AI Mobile App Preview">
+            <div class="phone-screen">
+              <div class="mock-topbar">
+                <div class="mock-brand">🌿 <span id="mockBrand">Baghban AI</span></div>
+                <span class="mock-lang-chip">اردو | EN</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-audio">
+                  <div class="mock-audio-left">
+                    <div class="mock-play">&#9654;</div>
+                    <div>
+                      <strong id="mockAudioTitle">Listen in Urdu / English</strong>
+                      <small id="mockAudioSub">0.85x Slow &bull; 1x Normal Voice</small>
+                    </div>
+                  </div>
+                  <div class="mock-waves" aria-hidden="true">
+                    <span style="height:7px;"></span>
+                    <span style="height:15px;"></span>
+                    <span style="height:11px;"></span>
+                    <span style="height:16px;"></span>
+                  </div>
+                </div>
+
+                <div class="mock-card">
+                  <div class="mock-diag-head">
+                    <div>
+                      <h4 id="mockPlantName">Tomato — Early Blight</h4>
+                      <p id="mockPlantSci">Solanum lycopersicum &bull; Crop</p>
+                    </div>
+                    <div class="mock-ring"><span>94%</span></div>
+                  </div>
+                  <div class="mock-pills">
+                    <div class="mock-pill">
+                      <small id="mp1Lbl">Severity</small>
+                      <strong id="mp1Val" style="color:#d97706;">Medium</strong>
+                    </div>
+                    <div class="mock-pill">
+                      <small id="mp2Lbl">Spread</small>
+                      <strong id="mp2Val" style="color:#b91c1c;">High</strong>
+                    </div>
+                    <div class="mock-pill">
+                      <small id="mp3Lbl">Recovery</small>
+                      <strong id="mp3Val">7–10 Days</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mock-organic" id="mockOrganic">
+                  <strong>🌿 Organic Care:</strong> Prune spotted lower leaves, improve airflow, and apply diluted neem oil spray in the evening.
+                </div>
+
+                <div class="mock-shield" id="mockShield">
+                  🛡️ Verified Safety Shield: Always consult a local agronomist before chemical sprays.
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3-in-1 Features -->
+    <!-- CORE FEATURES SECTION -->
     <section id="features">
       <div class="container">
         <div class="section-header">
-          <span class="section-label">Core Platform</span>
-          <h2>One Unified 3-in-1 AgriTech Stack</h2>
-          <p>Built to minimize yield loss and lower input costs through accessible, cloud-scalable artificial intelligence.</p>
+          <span class="section-label" id="featLabel">Live Product Architecture</span>
+          <h2 id="featHeading">Built for Real Farms, Gardens &amp; Global Cloud Scale</h2>
+          <p id="featSub">Every capability shown below is already deployed and testable right now on our live serverless cloud backend.</p>
         </div>
 
         <div class="features-grid">
           <article class="feature-card">
-            <div class="feature-num">01</div>
-            <h3>Crop Disease &amp; Pest Vision</h3>
-            <p>Instant AI analysis of smartphone crop imagery to identify common plant pathogens, leaf deficiencies, and early-stage infestations before they spread across acreage.</p>
-            <div class="feature-tags">
-              <span class="tag">Computer Vision</span>
-              <span class="tag">Early Detection</span>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <h3 id="f1Title">Live Camera Studio &amp; 3-Angle Lab</h3>
+            <p id="f1Desc">Built-in live viewfinder with optical blur, glare &amp; low-light sensors, 1x–2x zoom, and guided 3-angle leaf inspection for higher diagnostic accuracy.</p>
+            <div class="tag-row">
+              <span class="tag" id="f1t1">Optical Quality Sensor</span>
+              <span class="tag" id="f1t2">3-Angle AI Lab</span>
             </div>
           </article>
 
           <article class="feature-card">
-            <div class="feature-num">02</div>
-            <h3>Soil &amp; Nutrient Advisory</h3>
-            <p>Structured recommendations for balanced fertilizer application, organic soil recovery, and water scheduling aligned with regional crop growth stages.</p>
-            <div class="feature-tags">
-              <span class="tag">Input Efficiency</span>
-              <span class="tag">Yield Protection</span>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </div>
+            <h3 id="f2Title">Pakistani Urdu &amp; English Voice Doctor</h3>
+            <p id="f2Desc">1-tap switching between Urdu (RTL) and English (LTR) with natural neural voice playback (0.85x / 1x) and spoken follow-up Q&amp;A for every farmer.</p>
+            <div class="tag-row">
+              <span class="tag" id="f2t1">Natural Urdu Neural TTS</span>
+              <span class="tag" id="f2t2">Voice Follow-Up Q&amp;A</span>
             </div>
           </article>
 
           <article class="feature-card">
-            <div class="feature-num">03</div>
-            <h3>Bilingual AI Agronomist</h3>
-            <p>Converts complex agronomic findings into simple, step-by-step action plans in English and Urdu so growers can act immediately without technical barriers.</p>
-            <div class="feature-tags">
-              <span class="tag">Urdu + English</span>
-              <span class="tag">Farmer-First UX</span>
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v4l-3.5 4.2A3 3 0 0 0 5.8 13v6a2 2 0 0 0 2 2h8.4a2 2 0 0 0 2-2v-6a3 3 0 0 0-.7-1.8L14 7V3"/><line x1="8" y1="14" x2="16" y2="14"/></svg>
+            </div>
+            <h3 id="f3Title">AI Pesticide &amp; Fertilizer Label Scanner</h3>
+            <p id="f3Desc">Snap any English pesticide bottle or fertilizer pack to hear active ingredients, target pests, WHO hazard alerts, and pre-harvest waiting days (PHI) in plain Urdu.</p>
+            <div class="tag-row">
+              <span class="tag" id="f3t1">WHO Hazard Shield</span>
+              <span class="tag" id="f3t2">Urdu Voice Explainer</span>
             </div>
           </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg>
+            </div>
+            <h3 id="f4Title">Smart Crop, Budget &amp; Spray Calculator</h3>
+            <p id="f4Desc">100% offline fertilizer &amp; PKR cost math for 8 Pakistani crops across Acre, Kanal, Marla &amp; Pots, plus safe Neem/Label tanki calculations and 1-tap WhatsApp slips.</p>
+            <div class="tag-row">
+              <span class="tag" id="f4t1">PKR Budget &amp; Splits</span>
+              <span class="tag" id="f4t2">WhatsApp Parchi</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+            </div>
+            <h3 id="f5Title">3-Day Spray Weather &amp; Crop Calendar</h3>
+            <p id="f5Desc">Real-time rain, wind, heat &amp; winter dew spray advisories paired with an offline weekly sowing-date calendar for irrigation, urea splits, and pest scouting.</p>
+            <div class="tag-row">
+              <span class="tag" id="f5t1">Live Spray Alerts</span>
+              <span class="tag" id="f5t2">Phone Calendar (.ics)</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </div>
+            <h3 id="f6Title">18-Plant Visual Atlas &amp; 3G Offline Mode</h3>
+            <p id="f6Desc">Offline reference library for 18 Pakistani crops, orchards &amp; home plants, 3-photo village offline scan queue, Before-vs-After recovery tracking &amp; PNG report cards.</p>
+            <div class="tag-row">
+              <span class="tag" id="f6t1">18 Pakistani Plants</span>
+              <span class="tag" id="f6t2">Offline Queue + PNG Card</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="cap-strip">
+          <div class="cap-item">
+            <strong id="c1T">📲 Installable PWA</strong>
+            <span id="c1D">Works like a native mobile app with direct rear-camera capture.</span>
+          </div>
+          <div class="cap-item">
+            <strong id="c2T">📚 Offline Agri Guide</strong>
+            <span id="c2D">Core organic &amp; crop-safety knowledge accessible without internet.</span>
+          </div>
+          <div class="cap-item">
+            <strong id="c3T">⚡ Serverless Cost Shield</strong>
+            <span id="c3D">Auto-scales to zero idle cost with daily IP rate-limiting.</span>
+          </div>
+          <div class="cap-item">
+            <strong id="c4T">✅ Interactive Checklist</strong>
+            <span id="c4D">Farmers track completed care steps &amp; ask follow-up questions.</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 60-Second Demo -->
+    <!-- 60-SECOND DEMO SECTION -->
     <section id="demo" class="demo-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-label">Product Walkthrough</span>
-          <h2>See Baghban AI Work in 60 Seconds</h2>
-          <p>Test our live public Flask MVP directly or watch the rapid end-to-end farmer workflow below.</p>
+          <span class="section-label" id="demoLabel">Product Walkthrough</span>
+          <h2 id="demoHeading">See Baghban AI in Action in 60 Seconds</h2>
+          <p id="demoSub">Test the live cloud app right now or follow the rapid 3-step farmer workflow below.</p>
         </div>
 
         <div class="demo-wrapper">
           <div class="video-box" id="demoVideoBox">
             <div class="play-badge" aria-hidden="true">&#9654;</div>
-            <h3>60-Second Interactive MVP Demo</h3>
-            <p>Experience real-time crop scanning, AI diagnostics, and localized advisory directly on our live cloud deployment.</p>
-            <a href="https://YOUR-MODAL-URL.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-outline live-mvp-link" style="background:#ffffff;">Open Live MVP Now &rarr;</a>
+            <h3 id="vidTitle">60-Second Interactive MVP Walkthrough</h3>
+            <p id="vidDesc">Upload a plant leaf photo on our live serverless deployment to experience instant bilingual diagnosis, voice playback, and safety-first care steps.</p>
+            <a href="https://abubakardogar4332032--baghban-ai-mvp-flask-app.us-east.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-white live-mvp-link" id="vidBtn">Try Live Cloud MVP &rarr;</a>
           </div>
 
           <div class="demo-steps">
             <div class="step-item">
               <span class="step-time">0:00 – 0:15</span>
               <div>
-                <h4>Capture or Upload Field Photo</h4>
-                <p>Farmer snaps a quick leaf or crop photo using a low-end smartphone browser.</p>
+                <h4 id="ds1T">Snap or Upload Close-Up Photo</h4>
+                <p id="ds1D">Select Crop, Houseplant, or Tree, check lighting with the built-in quality meter, and capture a leaf directly from mobile camera.</p>
               </div>
             </div>
             <div class="step-item">
               <span class="step-time">0:15 – 0:40</span>
               <div>
-                <h4>3-in-1 Cloud AI Processing</h4>
-                <p>Serverless AI pipeline evaluates visual symptoms, probable cause, and severity level.</p>
+                <h4 id="ds2T">Serverless AI Pathology Analysis</h4>
+                <p id="ds2D">Cloud backend evaluates symptoms, confidence score, severity, spread risk, and generates both Urdu and English reports simultaneously.</p>
               </div>
             </div>
             <div class="step-item">
               <span class="step-time">0:40 – 1:00</span>
               <div>
-                <h4>Actionable Localized Report</h4>
-                <p>Delivers step-by-step treatment, preventive tips, and safety disclaimer in plain language.</p>
+                <h4 id="ds3T">Listen, Ask Follow-Up, or Share PNG Card</h4>
+                <p id="ds3D">Play natural Urdu or English voice guidance, ask voice follow-up questions, check off care steps, and share a branded WhatsApp report card.</p>
               </div>
             </div>
           </div>
@@ -776,52 +1391,52 @@
       </div>
     </section>
 
-    <!-- AgriTech Roadmap -->
+    <!-- ROADMAP SECTION -->
     <section id="roadmap">
       <div class="container">
         <div class="section-header">
-          <span class="section-label">Execution Plan</span>
-          <h2>AgriTech Product &amp; Cloud Roadmap</h2>
-          <p>Designed to scale from a lean serverless MVP into an enterprise-grade agricultural intelligence network.</p>
+          <span class="section-label" id="roadLabel">Execution Roadmap</span>
+          <h2 id="roadHeading">From Live Serverless MVP to Regional AgriTech Scale</h2>
+          <p id="roadSub">Engineered for capital efficiency today and enterprise cloud scalability tomorrow.</p>
         </div>
 
         <div class="roadmap-grid">
           <div class="roadmap-card active">
-            <span class="phase-tag">Phase 1 &bull; Live Now</span>
-            <h3>Public Cloud MVP</h3>
-            <ul>
-              <li>3-in-1 Flask AI web app live on serverless cloud</li>
-              <li>Daily IP rate-limiting &amp; compliance disclaimers</li>
-              <li>Pilot testing with early local farmers</li>
+            <span class="phase-tag" id="p1Tag">Phase 1 &bull; Live Now</span>
+            <h3 id="p1Title">Bilingual Voice MVP</h3>
+            <ul id="p1List">
+              <li>Live serverless web app &amp; installable PWA</li>
+              <li>Urdu &amp; English UI, diagnostics &amp; natural TTS</li>
+              <li>Voice follow-up Q&amp;A &amp; PNG report cards</li>
             </ul>
           </div>
 
           <div class="roadmap-card">
-            <span class="phase-tag">Phase 2 &bull; Q1–Q2</span>
-            <h3>Cloud Scale &amp; Voice</h3>
-            <ul>
-              <li>Migration to enterprise cloud infrastructure (Azure / GCP)</li>
-              <li>Urdu voice-to-voice farmer assistant</li>
-              <li>Offline-first Progressive Web App (PWA)</li>
+            <span class="phase-tag" id="p2Tag">Phase 2 &bull; Next</span>
+            <h3 id="p2Title">Enterprise Cloud &amp; Pilots</h3>
+            <ul id="p2List">
+              <li>Cloud infrastructure scaling (Azure / GCP)</li>
+              <li>Regional languages (Punjabi, Sindhi, Pashto)</li>
+              <li>Field pilot testing with smallholder farmers</li>
             </ul>
           </div>
 
           <div class="roadmap-card">
-            <span class="phase-tag">Phase 3 &bull; Q3–Q4</span>
-            <h3>Satellite &amp; Weather AI</h3>
-            <ul>
-              <li>NDVI satellite field-health overlays</li>
-              <li>Hyper-local pest outbreak alerts</li>
-              <li>Live mandi (crop market) price feeds</li>
+            <span class="phase-tag" id="p3Tag">Phase 3 &bull; Growth</span>
+            <h3 id="p3Title">Weather &amp; Outbreak AI</h3>
+            <ul id="p3List">
+              <li>Hyper-local pest &amp; blight weather alerts</li>
+              <li>Satellite NDVI field-health monitoring</li>
+              <li>Live regional mandi (crop market) rates</li>
             </ul>
           </div>
 
           <div class="roadmap-card">
-            <span class="phase-tag">Phase 4 &bull; Scale</span>
-            <h3>B2B Agri-Ecosystem</h3>
-            <ul>
-              <li>Agri-input distributor &amp; cooperative portals</li>
-              <li>Crop insurance &amp; micro-credit risk APIs</li>
+            <span class="phase-tag" id="p4Tag">Phase 4 &bull; Ecosystem</span>
+            <h3 id="p4Title">B2B Agri-Network</h3>
+            <ul id="p4List">
+              <li>Verified local agronomist escalation loop</li>
+              <li>Agri-cooperative &amp; input-partner portals</li>
               <li>Expansion across South Asia &amp; MENA</li>
             </ul>
           </div>
@@ -829,72 +1444,639 @@
       </div>
     </section>
 
-    <!-- Final CTA & Legal Disclaimer -->
-    <section id="disclaimer" style="padding-top: 20px;">
+    <!-- FAQ SECTION -->
+    <section id="faq" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label" id="faqLabel">Common Questions</span>
+          <h2 id="faqHeading">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA & SAFETY SHIELD -->
+    <section id="safety" style="padding-top: 24px;">
       <div class="container">
         <div class="cta-box">
-          <h2>Ready to Test Baghban AI Live?</h2>
-          <p>Try our serverless public MVP with 3 free daily scans per user—built for rapid evaluation by startup partners, investors, and agricultural pilots.</p>
-          <a href="https://YOUR-MODAL-URL.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-white live-mvp-link">Launch Live MVP &rarr;</a>
+          <h2 id="ctaTitle">Ready to Evaluate Baghban AI Live?</h2>
+          <p id="ctaDesc">Experience our bilingual voice-first AgriTech MVP directly in your browser—built for farmers, startup accelerators, and cloud partners.</p>
+          <div class="cta-actions">
+            <a href="https://abubakardogar4332032--baghban-ai-mvp-flask-app.us-east.modal.run" target="_blank" rel="noopener noreferrer" class="btn btn-white live-mvp-link" id="ctaBtnPrimary">Launch Live MVP &rarr;</a>
+            <a href="mailto:abubakar.dogar4332032@gmail.com?subject=Baghban%20AI%20Partnership%20%2F%20Inquiry" class="btn btn-outline" style="background:transparent; color:#ffffff; border-color:rgba(255,255,255,0.55);" id="ctaBtnContact">Contact Founder</a>
+          </div>
         </div>
 
-        <div class="disclaimer-box">
-          <strong>Legal &amp; Agronomic Disclaimer:</strong> Baghban AI is an artificial intelligence decision-support tool intended strictly for informational and preliminary agricultural guidance. Diagnostic outputs do not constitute certified agronomic prescriptions, laboratory soil analysis, or legal advice. Farmers and operators must verify all chemical, pesticide, and fertilizer applications against official product labels and local agricultural extension guidelines.
+        <div class="safety-shield">
+          <div class="shield-copy">
+            <h3 id="shieldTitle">🛡️ Agronomy &amp; Legal Safety Disclaimer</h3>
+            <p id="shieldDesc">Baghban AI provides AI-assisted preliminary crop and plant diagnostics strictly for informational and educational decision support. It does not replace a certified agronomist or agricultural extension officer. Users must verify chemical treatments and safe dosages with a licensed local expert before field application.</p>
+          </div>
+          <button type="button" class="shield-btn" id="shieldModalBtn" onclick="openLegalModal()">Read Full Policy (EN / اردو)</button>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER AUR PRIVACY POLICY LINK -->
   <footer>
     <div class="container footer-inner">
-      <div><strong>Baghban AI</strong> &copy; <span id="currentYear"></span>. All rights reserved.</div>
-      <div>Built for Scalable Precision Agriculture &bull; Contact: <strong>abubakar.dogar4332032@gmail.com
-</strong></div>
+      <div>
+        <strong>Baghban AI</strong> &copy; <span id="currentYear"></span> &bull;
+        <span id="footerTag">Precision AgriTech for Smallholder Farmers</span> &bull;
+        <a id="footerPrivacyLink" class="footer-privacy-link" href="https://abubakardogar4332032--baghban-ai-mvp-flask-app.us-east.modal.run/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </div>
+      <div class="footer-contact">
+        <span id="footerContactLbl">Contact:</span>
+        <a id="footerEmailLink" href="mailto:abubakar.dogar4332032@gmail.com" style="font-weight:700; color:var(--emerald-900);">abubakar.dogar4332032@gmail.com</a>
+        <button type="button" class="copy-email-btn" id="copyEmailBtn" onclick="copyEmail()">Copy Email</button>
+      </div>
     </div>
   </footer>
 
+  <!-- BILINGUAL LEGAL MODAL -->
+  <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalTitle" onclick="if(event.target===this) closeLegalModal()">
+    <div class="modal-box">
+      <h3 id="legalTitle">🛡️ Safety &amp; Legal Policy (قانونی و حفاظتی پالیسی)</h3>
+      <div class="legal-card" dir="ltr" style="text-align:left; font-family:'Plus Jakarta Sans',sans-serif;">
+        <strong>English — Agronomy &amp; Legal Disclaimer</strong>
+        1. Baghban AI delivers AI-assisted preliminary plant and crop insights strictly for educational and decision-support purposes. It is not a certified agronomic prescription or laboratory soil test.<br />
+        2. The platform intentionally avoids prescribing toxic chemical mixing ratios. Always verify pesticides, fungicides, and fertilizers with a licensed local agronomist or official product labels.<br />
+        3. Field outcomes vary with lighting, photo clarity, and climate; users remain responsible for all agricultural decisions.
+      </div>
+      <div class="legal-card" dir="rtl" style="text-align:right; font-family:'Noto Sans Urdu',sans-serif; line-height:1.95;">
+        <strong>اردو — زرعی و قانونی ڈسکلیمر</strong>
+        1. باغبان AI صرف ابتدائی تعلیمی اور زرعی مشاورتی سہولت فراہم کرتا ہے؛ یہ کسی مستند زرعی ماہر یا لیبارٹری ٹیسٹ کا متبادل نہیں۔<br />
+        2. یہ ایپ خطرناک کیمیائی زہروں کی مقدار تجویز نہیں کرتی۔ کسی بھی اسپرے یا کھاد کے استعمال سے پہلے مقامی محکمہ زراعت یا مستند ماہر سے تصدیق لازمی کریں۔<br />
+        3. تصویر کی وضاحت اور موسمی حالات کے مطابق نتائج میں فرق آ سکتا ہے؛ عملی اقدام کی ذمہ داری صارف پر ہوگی۔
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" id="legalCloseBtn" onclick="closeLegalModal()">Close</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
     (function () {
+      // ============================================================
+      // CONFIGURATION: Aapke Verified Live Links
+      // ============================================================
+      const LIVE_MVP_URL = "https://abubakardogar4332032--baghban-ai-mvp-flask-app.us-east.modal.run";
+
+      // Jab 60-second demo video tayar ho to uska YouTube/Loom EMBED URL neeche quotes mein daal dein:
+      // Misal: "https://www.youtube.com/embed/YOUR_VIDEO_ID"
+      const DEMO_VIDEO_EMBED_URL = "";
+
+      const CONTACT_EMAIL = "abubakar.dogar4332032@gmail.com";
+
+      // ============================================================
+      // DO-LISANI (ENGLISH + URDU) WEBSITE CONTENT
+      // ============================================================
+      const CONTENT = {
+        en: {
+          dir: "ltr",
+          pageTitle: "Baghban AI Pro 3.6 — Bilingual AI Crop & Plant Intelligence",
+          navBrandText: "Baghban AI",
+          navFeat: "Platform",
+          navDemo: "60s Demo",
+          navRoad: "Roadmap",
+          navFaq: "FAQ",
+          navSafety: "Safety",
+          navCta: "Launch Live App →",
+          heroBadge: "Baghban AI Pro 3.6 • Live Cloud AgriTech PWA",
+          heroTitle: 'Pakistan\'s #1 <span>Bilingual AI Crop &amp; Plant Doctor</span>.',
+          heroDesc: "Baghban AI Pro turns any smartphone into an instant Urdu & English agronomist—featuring a Live Camera Studio, 3-angle AI diagnostics, bottle label scanner, 3-day spray weather, offline fertilizer & budget calculator, and weekly crop calendar.",
+          heroCtaPrimary: "Launch Live App →",
+          heroCtaSecondary: "Watch 60-Second Demo",
+          m1Val: "Urdu + EN",
+          m1Lbl: "Neural Voice & Bilingual UI",
+          m2Val: "8-in-1 Pro",
+          m2Lbl: "Scan, Label, Calc & Atlas",
+          m3Val: "3G Ready",
+          m3Lbl: "Gzip Fast & Offline PWA",
+          mockBrand: "Baghban AI Pro",
+          mockAudioTitle: "Listen in Urdu / English",
+          mockAudioSub: "0.85x Slow • 1x Natural Neural Voice",
+          mockPlantName: "Tomato — Early Blight",
+          mockPlantSci: "Solanum lycopersicum • 3-Angle Lab",
+          mp1Lbl: "Severity",
+          mp1Val: "Medium",
+          mp2Lbl: "Spread",
+          mp2Val: "High",
+          mp3Lbl: "Recovery",
+          mp3Val: "7–10 Days",
+          mockOrganic: "<strong>🌿 Organic Care:</strong> Prune spotted lower leaves, improve airflow, and apply diluted neem oil spray in the evening.",
+          mockShield: "🛡️ Safety Shield: WHO Class Ia–Ib poisons blocked • Verify chemical doses locally.",
+          featLabel: "Pro 3.6 Live Architecture",
+          featHeading: "Everything a Farmer Needs — In One Fast Bilingual App",
+          featSub: "Every tool below is live right now on our Gzip-accelerated serverless cloud with offline village 3G survival.",
+          f1Title: "Live Camera Studio & 3-Angle Lab",
+          f1Desc: "Built-in live viewfinder with optical blur, glare & low-light sensors, 1x–2x zoom, and guided 3-angle leaf inspection for higher diagnostic accuracy.",
+          f1t1: "Optical Quality Sensor",
+          f1t2: "3-Angle AI Lab",
+          f2Title: "Pakistani Urdu & English Voice Doctor",
+          f2Desc: "1-tap switching between Urdu (RTL) and English (LTR) with natural neural voice playback (0.85x / 1x) and spoken follow-up Q&A for every farmer.",
+          f2t1: "Natural Urdu Neural TTS",
+          f2t2: "Voice Follow-Up Q&A",
+          f3Title: "AI Pesticide & Fertilizer Label Scanner",
+          f3Desc: "Snap any English pesticide bottle or fertilizer pack to hear active ingredients, target pests, WHO hazard alerts, and pre-harvest waiting days (PHI) in plain Urdu.",
+          f3t1: "WHO Hazard Shield",
+          f3t2: "Urdu Voice Explainer",
+          f4Title: "Smart Crop, Budget & Spray Calculator",
+          f4Desc: "100% offline fertilizer & PKR cost math for 8 Pakistani crops across Acre, Kanal, Marla & Pots, plus safe Neem/Label tanki calculations and 1-tap WhatsApp slips.",
+          f4t1: "PKR Budget & Splits",
+          f4t2: "WhatsApp Parchi",
+          f5Title: "3-Day Spray Weather & Crop Calendar",
+          f5Desc: "Real-time rain, wind, heat & winter dew spray advisories paired with an offline weekly sowing-date calendar for irrigation, urea splits, and pest scouting.",
+          f5t1: "Live Spray Alerts",
+          f5t2: "Phone Calendar (.ics)",
+          f6Title: "18-Plant Visual Atlas & 3G Offline Mode",
+          f6Desc: "Offline reference library for 18 Pakistani crops, orchards & home plants, 3-photo village offline scan queue, Before-vs-After recovery tracking & PNG report cards.",
+          f6t1: "18 Pakistani Plants",
+          f6t2: "Offline Queue + PNG Card",
+          c1T: "📲 Installable PWA",
+          c1D: "Installs in 1 tap on Android & iPhone with direct live camera studio.",
+          c2T: "⚡ Gzip 5x Speed on 3G",
+          c2D: "Ultra-light compressed assets engineered for rural mobile networks.",
+          c3T: "🛡️ 5 Enterprise Shields",
+          c3D: "Origin guard, Magic-Byte filter, CGNAT quota & spend kill-switch.",
+          c4T: "🔄 Before vs After AI",
+          c4D: "Compare old & new photos after 7 days to track recovery percentage.",
+          demoLabel: "Product Walkthrough",
+          demoHeading: "See Baghban AI Pro 3.6 in Action in 60 Seconds",
+          demoSub: "Launch the live cloud app right now or follow the rapid 3-step farmer workflow below.",
+          vidTitle: "60-Second Interactive Pro 3.6 Walkthrough",
+          vidDesc: "Open our live serverless app to test the Live Camera Studio, Urdu voice diagnosis, bottle label scanner, and offline fertilizer calculator.",
+          vidBtn: "Try Live Cloud App →",
+          ds1T: "Open Live Camera Studio (1 or 3 Angles)",
+          ds1D: "Center your leaf until the optical sensor turns green, or switch to Multi (3 Angles) for underside pest & soil inspection.",
+          ds2T: "4-Way AI Pathology & Weather Analysis",
+          ds2D: "Serverless AI separates diseases, pests, nutrient deficiencies, and weather stress using your live city climate and Pakistani season.",
+          ds3T: "Listen, Calculate & Track Weekly Care",
+          ds3D: "Hear natural Urdu voice guidance, scan pesticide bottle labels, calculate fertilizer/tanki doses, and share branded WhatsApp cards.",
+          roadLabel: "Execution Roadmap",
+          roadHeading: "From Live Pro 3.6 Platform to Regional AgriTech Scale",
+          roadSub: "Capital-efficient serverless architecture today — ready for millions of smallholder farmers tomorrow.",
+          p1Tag: "Phase 1 • Live Now (Pro 3.6)",
+          p1Title: "Complete Bilingual Agri-OS",
+          p1List: [
+            "Live Camera Studio, 3-angle AI Lab & Urdu neural voice",
+            "AI Bottle Label Scanner, 3-day spray weather & 18-plant Atlas",
+            "Offline Khad/Budget Calculator & Weekly Crop Calendar"
+          ],
+          p2Tag: "Phase 2 • Next",
+          p2Title: "Play Store & Regional Voice",
+          p2List: [
+            "Custom domain, QR WhatsApp cards & Play Store TWA launch",
+            "Punjabi, Saraiki, Sindhi & Pashto voice-note diagnostics",
+            "Agri-dealer B2B2C pilots across Punjab & Sindh"
+          ],
+          p3Tag: "Phase 3 • Intelligence",
+          p3Title: "Custom Vision & Outbreak Radar",
+          p3List: [
+            "Agronomist-verified Pakistani crop dataset (1,000+ scans)",
+            "District-level pest & rust Outbreak Radar alerts",
+            "Pro subscription via Play Billing, JazzCash & EasyPaisa"
+          ],
+          p4Tag: "Phase 4 • Ecosystem",
+          p4Title: "Regional B2B Agri-Network",
+          p4List: [
+            "Verified local agronomist escalation & soil-lab integration",
+            "Certified seed, fertilizer & agri-cooperative partnerships",
+            "Expansion across South Asia & MENA"
+          ],
+          faqLabel: "Common Questions",
+          faqHeading: "Frequently Asked Questions",
+          faqs: [
+            {
+              q: "Is Baghban AI Pro 3.6 live and free to try right now?",
+              a: "Yes. Our live cloud PWA is open right now with full bilingual Urdu & English plant diagnostics, Live Camera Studio, natural voice playback, AI bottle label scanner, 18-plant offline atlas, fertilizer calculator, and weekly crop calendar."
+            },
+            {
+              q: "Can farmers who do not read English use the Bottle Label Scanner?",
+              a: "Yes! Simply snap a photo of any English pesticide bottle or fertilizer pack. Baghban AI identifies the active ingredient, target pests, WHO hazard level, and pre-harvest waiting days (PHI), and explains everything aloud in natural Pakistani Urdu."
+            },
+            {
+              q: "Does the Fertilizer Calculator & Crop Calendar work offline in villages?",
+              a: "Yes. Both the 8-crop Fertilizer/Budget/Spray Calculator and the Weekly Crop Care Calendar run 100% offline on the farmer's phone with zero internet required—and even plant photos can be queued offline until signal returns."
+            },
+            {
+              q: "How does Baghban AI prevent unsafe chemical advice?",
+              a: "Our agronomy safety shield prioritizes organic first-aid, strictly blocks WHO Class Ia–Ib extremely hazardous poisons, never prescribes toxic mixing ratios, flags low-confidence scans, and requires PPE plus local agriculture officer confirmation."
+            }
+          ],
+          ctaTitle: "Ready to Experience Baghban AI Pro 3.6 Live?",
+          ctaDesc: "Open Pakistan's fastest bilingual voice-first AgriTech platform directly in your browser—built for farmers, agri-dealers, and cloud partners.",
+          ctaBtnPrimary: "Launch Live App →",
+          ctaBtnContact: "Contact Founder",
+          shieldTitle: "🛡️ Agronomy & Legal Safety Disclaimer",
+          shieldDesc: "Baghban AI provides AI-assisted preliminary crop, plant, and product-label guidance strictly for informational and educational decision support. It does not replace a certified agronomist or agricultural extension officer. Always verify chemical treatments and dosages with a licensed local expert before field application.",
+          shieldModalBtn: "Read Full Policy (EN / اردو)",
+          footerTag: "Precision AgriTech for Smallholder Farmers",
+          footerPrivacy: "Privacy Policy",
+          footerContactLbl: "Contact:",
+          copyEmailBtn: "Copy Email",
+          emailCopied: "✅ Email copied to clipboard!",
+          legalCloseBtn: "Close"
+        },
+        ur: {
+          dir: "rtl",
+          pageTitle: "باغبان AI Pro 3.6 — پاکستان کا نمبر 1 دو لسانی AI زرعی ڈاکٹر",
+          navBrandText: "باغبان AI",
+          navFeat: "خصوصیات",
+          navDemo: "60 سیکنڈ ڈیمو",
+          navRoad: "روڈ میپ",
+          navFaq: "سوالات",
+          navSafety: "حفاظتی پالیسی",
+          navCta: "لائیو ایپ کھولیں ←",
+          heroBadge: "باغبان AI Pro 3.6 • لائیو کلاؤڈ زرعی ایپ",
+          heroTitle: 'پاکستان کا نمبر 1 <span>دو لسانی AI زرعی و نباتاتی ڈاکٹر</span>',
+          heroDesc: "باغبان AI Pro کسی بھی موبائل کو فوری زرعی ماہر بنا دیتا ہے—لائیو کیمرہ اسٹوڈیو، 3-زاویہ AI تشخیص، دوائی کی بوتل کا لیبل اسکینر، 3-روزہ اسپرے موسم، آف لائن کھاد و خرچہ کیلکولیٹر اور ہفتہ وار فصل کیلنڈر ایک ہی تیز رفتار ایپ میں۔",
+          heroCtaPrimary: "لائیو ایپ کھولیں ←",
+          heroCtaSecondary: "60 سیکنڈ ڈیمو دیکھیں",
+          m1Val: "اردو + انگلش",
+          m1Lbl: "قدرتی آواز اور دو لسانی ایپ",
+          m2Val: "8-in-1 پرو",
+          m2Lbl: "اسکین، لیبل، کیلکولیٹر و لائبریری",
+          m3Val: "3G پر تیز",
+          m3Lbl: "Gzip اسپیڈ اور آف لائن PWA",
+          mockBrand: "باغبان AI Pro",
+          mockAudioTitle: "اردو / انگلش آواز میں سنیں",
+          mockAudioSub: "آہستہ (0.85x) • قدرتی پاکستانی آواز",
+          mockPlantName: "ٹماٹر — جھلساؤ کی بیماری",
+          mockPlantSci: "Tomato (Early Blight) • 3-زاویہ لیب",
+          mp1Lbl: "شدت",
+          mp1Val: "درمیانہ",
+          mp2Lbl: "پھیلاؤ",
+          mp2Val: "زیادہ",
+          mp3Lbl: "تندرستی",
+          mp3Val: "7–10 دن",
+          mockOrganic: "<strong>🌿 دیسی علاج:</strong> متاثرہ نچلے پتے الگ کریں، ہوا کا گزر بہتر بنائیں اور شام کے وقت ہلکا نیم آئل اسپرے کریں۔",
+          mockShield: "🛡️ سیفٹی شیلڈ: WHO انتہائی خطرناک زہر بلاک • کیمیائی مقدار مقامی ماہر سے تصدیق کریں۔",
+          featLabel: "Pro 3.6 لائیو خصوصیات",
+          featHeading: "کسان کی ہر روزمرہ ضرورت — ایک ہی تیز رفتار ایپ میں",
+          featSub: "نیچے موجود تمام جدید فیچرز ہمارے Gzip تیز رفتار کلاؤڈ سرور اور آف لائن موڈ پر اس وقت 100% لائیو ہیں۔",
+          f1Title: "لائیو کیمرہ اسٹوڈیو اور 3-زاویہ AI لیب",
+          f1Desc: "موبائل اسکرین پر لائیو فریم جو دھندلاہٹ، تیز دھوپ اور کم روشنی خودکار بتاتا ہے، 1x–2x زوم اور پتے کی اوپری/نچلی سطح + مٹی کے 3 زاویوں سے درست تشخیص۔",
+          f1t1: "آپٹیکل کوالٹی سینسر",
+          f1t2: "3-زاویہ AI لیب",
+          f2Title: "پاکستانی اردو اور انگلش وائس ڈاکٹر",
+          f2Desc: "ایک کلک پر پوری ایپ اردو یا انگلش میں بدل جاتی ہے، قدرتی پاکستانی آواز میں رپورٹ سنائی دیتی ہے اور مائیک سے بول کر مزید سوالات پوچھے جا سکتے ہیں۔",
+          f2t1: "قدرتی اردو آواز",
+          f2t2: "وائس فالو اپ سوال",
+          f3Title: "AI دوائی بوتل اور کھاد لیبل اسکینر",
+          f3Desc: "کسی بھی انگریزی زرعی دوائی کی بوتل یا کھاد کے تھیلے کی تصویر لیں—فعال جزو، ہدف کیڑے، WHO حفاظتی وارننگ اور فصل توڑنے کا وقفہ (PHI) اردو آواز میں سنیں۔",
+          f3t1: "WHO زہر سیفٹی الرٹ",
+          f3t2: "اردو آواز میں وضاحت",
+          f4Title: "اسمارٹ کھاد، خرچہ اور اسپرے کیلکولیٹر",
+          f4Desc: "8 پاکستانی فصلوں کا ایکڑ، کنال، مرلہ اور گملے کے حساب سے 100% آف لائن کھاد و روپے بجٹ حساب، محفوظ نیم/لیبل ٹینکی حساب اور 1-کلک واٹس ایپ پرچی۔",
+          f4t1: "روپے بجٹ و قسطیں",
+          f4t2: "واٹس ایپ پرچی",
+          f5Title: "3-روزہ اسپرے موسم اور فصل کیلنڈر",
+          f5Desc: "بارش، تیز ہوا، گرمی اور سردی کی شبنم کے مطابق اسپرے الرٹ، اور بوائی کی تاریخ پر ہفتہ وار پانی، یوریا قسط اور کیڑوں کے معائنے کا آف لائن کیلنڈر۔",
+          f5t1: "لائیو اسپرے الرٹ",
+          f5t2: "فون کیلنڈر (.ics)",
+          f6Title: "18-پودے تصویری لائبریری اور 3G آف لائن موڈ",
+          f6Desc: "پاکستان کی 18 اہم فصلوں، باغات اور گھریلو پودوں کی آف لائن لائبریری، دیہات کے لیے 3-تصاویر آف لائن قطار، پہلے بمقابلہ بعد بہتری موازنہ اور واٹس ایپ PNG کارڈ۔",
+          f6t1: "18 پاکستانی پودے",
+          f6t2: "آف لائن قطار + PNG کارڈ",
+          c1T: "📲 انسٹال ایبل موبائل ایپ",
+          c1D: "اینڈرائیڈ اور آئی فون پر 1 کلک میں بطور اصل ایپ انسٹال کریں۔",
+          c2T: "⚡ 3G پر Gzip 5 گنا رفتار",
+          c2D: "گاؤں کے کمزور انٹرنیٹ کے لیے ہلکا کمپریسڈ سسٹم۔",
+          c3T: "🛡️ 5 انٹرپرائز سیکیورٹی شیلڈز",
+          c3D: "اوریجن گارڈ، میجک بائٹ فلٹر، CGNAT کوٹہ اور گلوبل سیفٹی شیلڈ۔",
+          c4T: "🔄 پہلے بمقابلہ بعد AI موازنہ",
+          c4D: "7 دن بعد دوبارہ تصویر لے کر پودے کی بہتری کا فیصد چیک کریں۔",
+          demoLabel: "ایپ استعمال کرنے کا طریقہ",
+          demoHeading: "صرف 60 سیکنڈ میں باغبان AI Pro 3.6 کا کمال دیکھیں",
+          demoSub: "ابھی لائیو ایپ کھولیں یا نیچے دیے گئے 3 آسان مراحل دیکھیں۔",
+          vidTitle: "60 سیکنڈ کا لائیو Pro 3.6 ڈیمو",
+          vidDesc: "ہماری لائیو ایپ کھول کر لائیو کیمرہ اسٹوڈیو، اردو آواز میں تشخیص، بوتل لیبل اسکینر اور آف لائن کھاد کیلکولیٹر خود آزمائیں۔",
+          vidBtn: "لائیو ایپ ابھی آزمائیں ←",
+          ds1T: "1. لائیو کیمرہ اسٹوڈیو کھولیں (1 یا 3 زاویے)",
+          ds1D: "پودے کو فریم میں رکھیں—آپٹیکل سینسر سبز ہوتے ہی تصویر لیں یا ملٹی (3 زاویے) سے پتے کے نیچے اور مٹی کا معائنہ کریں۔",
+          ds2T: "2. 4-طرفہ AI اور موسمی تجزیہ",
+          ds2D: "کلاؤڈ AI آپ کے شہر کے لائیو موسم اور ربیع/خریف سیزن کے مطابق بیماری، کیڑے، کھاد کی کمی یا گرمی کا فرق نکالتا ہے۔",
+          ds3T: "3. آواز سنیں، حساب لگائیں اور کیلنڈر چلائیں",
+          ds3D: "قدرتی اردو آواز سنیں، دوائی کی بوتل کا لیبل پڑھوائیں، کھاد و ٹینکی کی واٹس ایپ پرچی بنائیں اور ہفتہ وار فصل کیلنڈر فالو کریں۔",
+          roadLabel: "مستقبل کا منصوبہ",
+          roadHeading: "لائیو Pro 3.6 پلیٹ فارم سے علاقائی زرعی انقلاب تک",
+          roadSub: "آج کم لاگت تیز رفتار کلاؤڈ ٹیکنالوجی اور کل لاکھوں کسانوں کا قابلِ اعتماد ساتھی۔",
+          p1Tag: "مرحلہ 1 • ابھی لائیو (Pro 3.6)",
+          p1Title: "مکمل دو لسانی زرعی ایپ",
+          p1List: [
+            "لائیو کیمرہ اسٹوڈیو، 3-زاویہ AI لیب اور قدرتی اردو آواز",
+            "دوائی لیبل اسکینر، 3-روزہ اسپرے موسم اور 18-پودے لائبریری",
+            "آف لائن کھاد و خرچہ کیلکولیٹر اور ہفتہ وار فصل کیلنڈر"
+          ],
+          p2Tag: "مرحلہ 2 • اگلا قدم",
+          p2Title: "پلے اسٹور اور علاقائی آوازیں",
+          p2List: [
+            "کسٹم ڈومین، QR واٹس ایپ کارڈ اور Google Play Store لانچ",
+            "پنجابی، سرائیکی، سندھی اور پشتو وائس نوٹ تشخیص",
+            "پنجاب اور سندھ میں زرعی ڈیلرز کے ساتھ فیلڈ پائلٹس"
+          ],
+          p3Tag: "مرحلہ 3 • ذہین توسیع",
+          p3Title: "اپنا AI ماڈل اور وبا ریڈار",
+          p3List: [
+            "زرعی ماہرین کا تصدیق شدہ پاکستانی ڈیٹاسیٹ (1,000+ تصاویر)",
+            "ضلع وار سفید مکھی، کنگی اور جھلساؤ کا پیشگی الرٹ ریڈار",
+            "JazzCash / EasyPaisa / Play Billing پرو سبسکرپشن"
+          ],
+          p4Tag: "مرحلہ 4 • ایکو سسٹم",
+          p4Title: "B2B زرعی نیٹ ورک",
+          p4List: [
+            "مستند مقامی زرعی ماہرین اور مٹی ٹیسٹ لیب سے براہِ راست رابطہ",
+            "مستند بیج، کھاد اور کسان تنظیموں کے ساتھ پارٹنرشپس",
+            "جنوبی ایشیا اور مشرقِ وسطیٰ میں توسیع"
+          ],
+          faqLabel: "اہم سوالات",
+          faqHeading: "اکثر پوچھے جانے والے سوالات",
+          faqs: [
+            {
+              q: "کیا باغبان AI Pro 3.6 ابھی لائیو اور مفت استعمال کے لیے دستیاب ہے؟",
+              a: "جی ہاں! ہماری لائیو کلاؤڈ ایپ اس وقت مکمل فعال ہے جس میں لائیو کیمرہ اسٹوڈیو، اردو/انگلش تشخیص، قدرتی آواز، دوائی لیبل اسکینر، 18-پودے آف لائن لائبریری، کھاد کیلکولیٹر اور ہفتہ وار فصل کیلنڈر سب دستیاب ہیں۔"
+            },
+            {
+              q: "جو کسان انگریزی نہیں پڑھ سکتے، کیا ان کے لیے بوتل لیبل اسکینر مفید ہے؟",
+              a: "بالکل! کسی بھی انگریزی زرعی دوائی کی بوتل یا کھاد کے تھیلے کی تصویر لیں—باغبان AI فعال جزو، ہدف کیڑے، WHO حفاظتی درجہ اور فصل توڑنے کا وقفہ (PHI) نکال کر صاف پاکستانی اردو آواز میں سنا دیتا ہے۔"
+            },
+            {
+              q: "کیا کھاد کیلکولیٹر اور فصل کیلنڈر گاؤں میں بغیر انٹرنیٹ کام کرتے ہیں؟",
+              a: "جی ہاں! 8 فصلوں کا کھاد/خرچہ/اسپرے کیلکولیٹر، 18-پودوں کی لائبریری اور ہفتہ وار فصل کیلنڈر 100% آف لائن کام کرتے ہیں—اور انٹرنیٹ نہ ہونے پر پودے کی تصاویر بھی آف لائن محفوظ ہو جاتی ہیں۔"
+            },
+            {
+              q: "غلط کیمیائی دوائی یا زہر کے نقصان سے بچاؤ کے لیے کیا حفاظت ہے؟",
+              a: "باغبان AI محفوظ دیسی علاج کو ترجیح دیتا ہے، WHO Class Ia–Ib انتہائی خطرناک زہروں پر سخت وارننگ دیتا ہے، خطرناک مقدار تجویز نہیں کرتا اور ہر رپورٹ پر ماسک، دستانے اور مقامی زرعی ماہر کی تصدیق لازمی بتاتا ہے۔"
+            }
+          ],
+          ctaTitle: "باغبان AI Pro 3.6 کو ابھی لائیو آزمانے کے لیے تیار ہیں؟",
+          ctaDesc: "اپنے موبائل یا کمپیوٹر براؤزر میں پاکستان کی تیز ترین دو لسانی زرعی AI ایپ ابھی کھولیں اور خود تجربہ کریں۔",
+          ctaBtnPrimary: "لائیو ایپ کھولیں ←",
+          ctaBtnContact: "بانی سے رابطہ کریں",
+          shieldTitle: "🛡️ زرعی و قانونی حفاظتی تنبیہ",
+          shieldDesc: "باغبان AI جدید مصنوعی ذہانت کی مدد سے صرف ابتدائی تعلیمی، زرعی مشاورتی اور لیبل تفہیم کی سہولت فراہم کرتا ہے۔ یہ کسی مستند زرعی ماہر کا متبادل نہیں۔ کسی بھی کیمیائی اسپرے، کھاد یا زہر کے استعمال سے پہلے مقامی محکمہ زراعت یا مستند ماہر سے تصدیق لازمی کریں۔",
+          shieldModalBtn: "مکمل قانونی پالیسی پڑھیں (اردو / EN)",
+          footerTag: "پاکستان اور جنوبی ایشیا کے کسانوں کے لیے اسمارٹ زرعی ٹیکنالوجی",
+          footerPrivacy: "پرائیویسی پالیسی",
+          footerContactLbl: "رابطہ:",
+          copyEmailBtn: "ای میل کاپی کریں",
+          emailCopied: "✅ رابطہ ای میل کاپی ہو گیا!",
+          legalCloseBtn: "بند کریں"
+        }
+      };
+
+      let currentLang = "en";
+      let toastTimer = null;
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2400);
+      }
+
+      window.toggleFaq = function (btn) {
+        const item = btn.parentElement;
+        if (!item) return;
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      };
+
+      function renderFaqs(items) {
+        const list = document.getElementById("faqList");
+        if (!list) return;
+        list.innerHTML = items.map(function (item, idx) {
+          const isOpen = idx === 0;
+          return (
+            '<div class="faq-item' + (isOpen ? " open" : "") + '">' +
+              '<button type="button" class="faq-btn" aria-expanded="' + (isOpen ? "true" : "false") + '" onclick="toggleFaq(this)">' +
+                '<span>' + escapeHtml(item.q) + '</span>' +
+                '<span class="faq-chevron" aria-hidden="true">▾</span>' +
+              '</button>' +
+              '<div class="faq-body">' + escapeHtml(item.a) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function applyLang(lang) {
+        currentLang = lang === "ur" ? "ur" : "en";
+        const c = CONTENT[currentLang];
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = c.dir;
+        document.title = c.pageTitle;
+
+        document.getElementById("langEnBtn").classList.toggle("active", currentLang === "en");
+        document.getElementById("langUrBtn").classList.toggle("active", currentLang === "ur");
+
+        const textMap = {
+          navBrandText: c.navBrandText,
+          navFeat: c.navFeat,
+          navDemo: c.navDemo,
+          navRoad: c.navRoad,
+          navFaq: c.navFaq,
+          navSafety: c.navSafety,
+          navMobileCta: c.navCta,
+          navDesktopCta: c.navCta,
+          heroBadge: c.heroBadge,
+          heroDesc: c.heroDesc,
+          heroCtaPrimary: c.heroCtaPrimary,
+          heroCtaSecondary: c.heroCtaSecondary,
+          m1Val: c.m1Val, m1Lbl: c.m1Lbl,
+          m2Val: c.m2Val, m2Lbl: c.m2Lbl,
+          m3Val: c.m3Val, m3Lbl: c.m3Lbl,
+          mockBrand: c.mockBrand,
+          mockAudioTitle: c.mockAudioTitle,
+          mockAudioSub: c.mockAudioSub,
+          mockPlantName: c.mockPlantName,
+          mockPlantSci: c.mockPlantSci,
+          mp1Lbl: c.mp1Lbl, mp1Val: c.mp1Val,
+          mp2Lbl: c.mp2Lbl, mp2Val: c.mp2Val,
+          mp3Lbl: c.mp3Lbl, mp3Val: c.mp3Val,
+          mockShield: c.mockShield,
+          featLabel: c.featLabel,
+          featHeading: c.featHeading,
+          featSub: c.featSub,
+          f1Title: c.f1Title, f1Desc: c.f1Desc, f1t1: c.f1t1, f1t2: c.f1t2,
+          f2Title: c.f2Title, f2Desc: c.f2Desc, f2t1: c.f2t1, f2t2: c.f2t2,
+          f3Title: c.f3Title, f3Desc: c.f3Desc, f3t1: c.f3t1, f3t2: c.f3t2,
+          f4Title: c.f4Title, f4Desc: c.f4Desc, f4t1: c.f4t1, f4t2: c.f4t2,
+          f5Title: c.f5Title, f5Desc: c.f5Desc, f5t1: c.f5t1, f5t2: c.f5t2,
+          f6Title: c.f6Title, f6Desc: c.f6Desc, f6t1: c.f6t1, f6t2: c.f6t2,
+          c1T: c.c1T, c1D: c.c1D,
+          c2T: c.c2T, c2D: c.c2D,
+          c3T: c.c3T, c3D: c.c3D,
+          c4T: c.c4T, c4D: c.c4D,
+          demoLabel: c.demoLabel,
+          demoHeading: c.demoHeading,
+          demoSub: c.demoSub,
+          ds1T: c.ds1T, ds1D: c.ds1D,
+          ds2T: c.ds2T, ds2D: c.ds2D,
+          ds3T: c.ds3T, ds3D: c.ds3D,
+          roadLabel: c.roadLabel,
+          roadHeading: c.roadHeading,
+          roadSub: c.roadSub,
+          p1Tag: c.p1Tag, p1Title: c.p1Title,
+          p2Tag: c.p2Tag, p2Title: c.p2Title,
+          p3Tag: c.p3Tag, p3Title: c.p3Title,
+          p4Tag: c.p4Tag, p4Title: c.p4Title,
+          faqLabel: c.faqLabel,
+          faqHeading: c.faqHeading,
+          ctaTitle: c.ctaTitle,
+          ctaDesc: c.ctaDesc,
+          ctaBtnPrimary: c.ctaBtnPrimary,
+          ctaBtnContact: c.ctaBtnContact,
+          shieldTitle: c.shieldTitle,
+          shieldDesc: c.shieldDesc,
+          shieldModalBtn: c.shieldModalBtn,
+          footerTag: c.footerTag,
+          footerPrivacyLink: c.footerPrivacy,
+          footerContactLbl: c.footerContactLbl,
+          copyEmailBtn: c.copyEmailBtn,
+          legalCloseBtn: c.legalCloseBtn
+        };
+
+        Object.keys(textMap).forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = textMap[id];
+        });
+
+        document.getElementById("heroTitle").innerHTML = c.heroTitle;
+        document.getElementById("mockOrganic").innerHTML = c.mockOrganic;
+
+        if (!DEMO_VIDEO_EMBED_URL || DEMO_VIDEO_EMBED_URL.trim() === "") {
+          const vt = document.getElementById("vidTitle");
+          const vd = document.getElementById("vidDesc");
+          const vb = document.getElementById("vidBtn");
+          if (vt) vt.textContent = c.vidTitle;
+          if (vd) vd.textContent = c.vidDesc;
+          if (vb) vb.textContent = c.vidBtn;
+        }
+
+        ["p1List", "p2List", "p3List", "p4List"].forEach(function (id) {
+          const ul = document.getElementById(id);
+          if (ul) {
+            ul.innerHTML = c[id].map(function (li) { return "<li>" + escapeHtml(li) + "</li>"; }).join("");
+          }
+        });
+
+        renderFaqs(c.faqs);
+      }
+
+      window.setSiteLang = function (lang) {
+        try { localStorage.setItem("baghban_site_lang", lang); } catch (e) {}
+        applyLang(lang);
+      };
+
+      window.openLegalModal = function () {
+        document.getElementById("legalModal").classList.add("open");
+      };
+
+      window.closeLegalModal = function () {
+        document.getElementById("legalModal").classList.remove("open");
+      };
+
+      window.copyEmail = async function () {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(CONTACT_EMAIL);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = CONTACT_EMAIL;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast(CONTENT[currentLang].emailCopied);
+        } catch (e) {
+          showToast(CONTACT_EMAIL);
+        }
+      };
+
+      // Website startup aur links ko jorna
       try {
-        // ============================================================
-        // STEP 1: Paste your live Modal.com URL inside the quotes below
-        // Example: "https://abubakar--baghban-ai-mvp-flask-app.modal.run"
-        // ============================================================
-        const LIVE_MVP_URL = "https://abubakardogar4332032--baghban-ai-mvp-flask-app.us-east.modal.run";
-
-        // STEP 2 (Optional): Paste your 60s YouTube or Loom EMBED URL
-        // Example: "https://www.youtube.com/embed/YOUR_VIDEO_ID"
-        const DEMO_VIDEO_EMBED_URL = "";
-
-        const mvpButtons = document.querySelectorAll(".live-mvp-link");
-        mvpButtons.forEach(function (btn) {
+        document.querySelectorAll(".live-mvp-link").forEach(function (btn) {
           btn.setAttribute("href", LIVE_MVP_URL);
         });
+
+        const footerPrivacyLink = document.getElementById("footerPrivacyLink");
+        if (footerPrivacyLink) {
+          footerPrivacyLink.href = LIVE_MVP_URL + "/privacy";
+        }
+
+        const footerEmailLink = document.getElementById("footerEmailLink");
+        if (footerEmailLink) {
+          footerEmailLink.href = "mailto:" + CONTACT_EMAIL;
+          footerEmailLink.textContent = CONTACT_EMAIL;
+        }
+
+        const ctaBtnContact = document.getElementById("ctaBtnContact");
+        if (ctaBtnContact) {
+          ctaBtnContact.href = "mailto:" + CONTACT_EMAIL + "?subject=Baghban%20AI%20Partnership%20%2F%20Inquiry";
+        }
 
         if (DEMO_VIDEO_EMBED_URL && DEMO_VIDEO_EMBED_URL.trim() !== "") {
           const videoBox = document.getElementById("demoVideoBox");
           if (videoBox) {
             videoBox.innerHTML =
               '<iframe src="' +
-              DEMO_VIDEO_EMBED_URL.trim() +
+              escapeHtml(DEMO_VIDEO_EMBED_URL.trim()) +
               '" title="Baghban AI 60-Second Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
           }
         }
 
         const yearEl = document.getElementById("currentYear");
-        if (yearEl) {
-          yearEl.textContent = new Date().getFullYear();
-        }
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
 
         const menuToggle = document.getElementById("menuToggle");
         const navLinks = document.getElementById("navLinks");
         if (menuToggle && navLinks) {
           menuToggle.addEventListener("click", function () {
-            navLinks.classList.toggle("open");
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          });
+          navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+              navLinks.classList.remove("open");
+              menuToggle.setAttribute("aria-expanded", "false");
+            });
           });
         }
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            window.closeLegalModal();
+            if (navLinks && menuToggle) {
+              navLinks.classList.remove("open");
+              menuToggle.setAttribute("aria-expanded", "false");
+            }
+          }
+        });
+
+        const savedLang = (function () {
+          try { return localStorage.getItem("baghban_site_lang"); } catch (e) { return null; }
+        })();
+        applyLang(savedLang === "ur" ? "ur" : "en");
       } catch (err) {
-        console.error("Baghban AI UI initialization warning:", err);
+        console.error("Baghban AI website init warning:", err);
       }
     })();
   </script>
